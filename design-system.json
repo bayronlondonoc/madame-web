@@ -1,0 +1,41 @@
+{
+  "project": "Madame",
+  "path": "Vestidos/03-web",
+  "industry": "moda femenina (tienda de vestidos, boceto pre-lanzamiento)",
+  "built_date": "2026-09-23",
+  "archetype": "01 Cream (Vintage Analog → 01 Cream con desaturación cálida)",
+  "ui_style": "Vintage Analog / Retro Film",
+  "palette_family": "Cream / paper + burdeos y rojo labial",
+  "typography_pairing": "Bodoni Moda + Jost",
+  "signature_effect": "Transición entre páginas: el boceto viaja de la galería a su ficha (View Transitions)",
+  "hero_topology": "Collage asimétrico de bocetos + titular Didone",
+  "wow_recipe": "R2 — Lujo Silencioso (con el grano de película del manual)",
+  "sections": {
+    "hero": "H6",
+    "intro": "I2",
+    "rooms": "R7",
+    "experiences": "E6",
+    "trust": "T5",
+    "location": "ninguna",
+    "faq": "F1",
+    "cta": "C5",
+    "footer": "FT4"
+  },
+  "typo_signature": "TY2",
+  "signature_moment": "M12",
+  "copy_phrases_used": [
+    "Se ve de ocasión. Se siente de diario.",
+    "Si no se camina, no se vende.",
+    "Lo que se nota de cerca.",
+    "Tu mamá tenía razón.",
+    "Este vestido todavía no existe.",
+    "Tejido y cosido en Colombia."
+  ],
+  "effects": [
+    "Grano de película sutil",
+    "Revelado suave al hacer scroll",
+    "El lunar en hover de enlaces y botones",
+    "Transición de página con el boceto (M12)"
+  ],
+  "assets": "Bocetos técnicos SVG propios (frente, espalda, detalle, tela) · sin fotos: la sesión de fotos llega con el lanzamiento"
+}
