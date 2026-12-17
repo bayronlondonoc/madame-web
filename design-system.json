@@ -1,7 +1,7 @@
 {
   "project": "Señorita Y",
   "path": "Vestidos/03-web",
-  "industry": "moda femenina (tienda de vestidos, boceto pre-lanzamiento)",
+  "industry": "moda femenina (tienda de ropa elegante: vestidos, faldas, pantalones y blusas; boceto pre-lanzamiento)",
   "built_date": "2026-12-17",
   "archetype": "05 Mouse Gradient (adaptado: satín burdeos en WebGL cuyo brillo sigue el puntero) sobre base marfil editorial",
   "ui_style": "Motion-Driven + Kinetic Typography (Didone)",
@@ -34,7 +34,7 @@
     "y caminante.",
     "y de noche.",
     "y con bolsillos.",
-    "y de los 80.",
+    "y de pantalón.",
     "y sin pedir permiso.",
     "y lo que tú quieras."
   ],
@@ -61,5 +61,5 @@
     "Grano de película"
   ],
   "libraries": "GSAP 3.15.1 (ScrollTrigger, SplitText, DrawSVG, MorphSVG, Flip) local en assets/lib · sin Lenis (scroll nativo)",
-  "assets": "Bocetos técnicos SVG propios (frente, espalda, detalle y tela) · satín generado en WebGL · sin fotos: la sesión de fotos llega con el lanzamiento"
+  "assets": "Bocetos técnicos SVG propios de vestidos, faldas, pantalones y blusas (frente, espalda, detalle y tela) · satín generado en WebGL · sin fotos: la sesión de fotos llega con el lanzamiento"
 }

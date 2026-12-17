@@ -392,23 +392,24 @@
     });
   }
 
-  /* ─── Colección: filtros por lado y detalle, con Flip (las tarjetas se reacomodan) ── */
+  /* ─── Colección: filtros por prenda, lado y detalle, con Flip (las tarjetas se reacomodan) ── */
   function initFiltros() {
     var barra = $("[data-filtros]");
     if (!barra || barra.dataset.listo) return;
     barra.dataset.listo = "1";
-    var rejilla = $("[data-rejilla]"), tarjetas = $$("[data-vestido]", rejilla), lados = $$("[data-lado]", barra), chips = $$("[data-chip]", barra);
+    var rejilla = $("[data-rejilla]"), tarjetas = $$("[data-vestido]", rejilla), tipos = $$("[data-tipo-filtro]", barra), lados = $$("[data-lado]", barra), chips = $$("[data-chip]", barra);
     var conteo = $("[data-conteo]"), vacio = $("[data-sin-resultados]"), F = conGSAP && window.Flip ? window.Flip : null;
-    var estado = { lado: "todos", chips: {} };
+    var estado = { tipo: "todos", lado: "todos", chips: {} };
+    var conocidos = tipos.map(function (b) { return b.dataset.tipoFiltro; });
     function aplicar(animar) {
       var antes = F && animar ? F.getState(tarjetas) : null, altoAntes = rejilla.offsetHeight, n = 0;
       tarjetas.forEach(function (t) {
-        var ok = estado.lado === "todos" || t.dataset.ladoVestido === estado.lado;
+        var ok = (estado.tipo === "todos" || t.dataset.tipo === estado.tipo) && (estado.lado === "todos" || t.dataset.ladoVestido === estado.lado);
         Object.keys(estado.chips).forEach(function (k) { if (estado.chips[k] && t.dataset[k] !== "1") ok = false; });
         t.classList.toggle("oculta", !ok);
         if (ok) n++;
       });
-      if (conteo) conteo.textContent = n === 1 ? "1 vestido" : n + " vestidos";
+      if (conteo) conteo.textContent = n === 1 ? "1 prenda" : n + " prendas";
       if (vacio) vacio.classList.toggle("visible", n === 0);
       if (antes) {
         // Durante el Flip las tarjetas van en posición absoluta: la rejilla conserva su alto y lo cambia suave.
@@ -421,13 +422,32 @@
         });
       }
     }
-    function elegirLado(valor, actualizarHash, animar) {
-      estado.lado = valor;
-      lados.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lado === valor ? "true" : "false"); });
-      if (actualizarHash && history.replaceState) history.replaceState(null, "", valor === "todos" ? location.pathname : "#" + valor);
+    function marcar(grupo, clave, valor) {
+      grupo.forEach(function (b) {
+        var activo = b.dataset[clave] === valor;
+        b.setAttribute("aria-pressed", activo ? "true" : "false");
+        // En el teléfono las pestañas se deslizan de lado: la elegida se asoma si quedó fuera de vista.
+        var fila = b.parentNode;
+        if (activo && fila.scrollWidth > fila.clientWidth + 1) {
+          var rb = b.getBoundingClientRect(), rf = fila.getBoundingClientRect();
+          if (rb.left < rf.left || rb.right > rf.right) fila.scrollTo({ left: fila.scrollLeft + rb.left - rf.left - (rf.width - rb.width) / 2, behavior: "smooth" });
+        }
+      });
+    }
+    // El hash guarda la prenda y el lado juntos (p. ej. #pantalones+lado-a) para poder compartir el filtro.
+    function elegir(tipo, lado, actualizarHash, animar) {
+      estado.tipo = tipo;
+      estado.lado = lado;
+      marcar(tipos, "tipoFiltro", tipo);
+      marcar(lados, "lado", lado);
+      if (actualizarHash && history.replaceState) {
+        var partes = [tipo, lado].filter(function (p) { return p !== "todos"; });
+        history.replaceState(null, "", partes.length ? "#" + partes.join("+") : location.pathname + location.search);
+      }
       aplicar(animar);
     }
-    lados.forEach(function (b) { b.addEventListener("click", function () { elegirLado(b.dataset.lado, true, true); }); });
+    tipos.forEach(function (b) { b.addEventListener("click", function () { elegir(b.dataset.tipoFiltro, estado.lado, true, true); }); });
+    lados.forEach(function (b) { b.addEventListener("click", function () { elegir(estado.tipo, b.dataset.lado, true, true); }); });
     chips.forEach(function (c) {
       c.addEventListener("click", function () {
         var on = c.getAttribute("aria-pressed") !== "true";
@@ -436,7 +456,14 @@
         aplicar(true);
       });
     });
-    function desdeHash(animar) { var h = location.hash.replace("#", ""); elegirLado(h === "lado-a" || h === "lado-b" ? h : "todos", false, animar); }
+    function desdeHash(animar) {
+      var tipo = "todos", lado = "todos";
+      location.hash.replace("#", "").split("+").forEach(function (p) {
+        if (p === "lado-a" || p === "lado-b") lado = p;
+        else if (conocidos.indexOf(p) > -1) tipo = p;
+      });
+      elegir(tipo, lado, false, animar);
+    }
     window.addEventListener("hashchange", function () { desdeHash(true); });
     desdeHash(false);
   }
